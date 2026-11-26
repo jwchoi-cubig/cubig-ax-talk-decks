@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>큐빅 제품 소개서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* 레이아웃: 행사 공통 표지(검정 + 라임 AX) → 제품 카드 3장(표지 썸네일) → 큰 슬라이드 뷰어 + 쪽 번호 → 행사 띠. 다른 연사 페이지와 같은 어두운 화면 하나로 고정 */
+:root {
+  --bg: #0b0c09;
+  --panel: #15170f;
+  --line: #2a2d20;
+  --fg: #f3f5ec;
+  --muted: #9da291;
+  --lime: #c8f04b;
+  --lime-dim: rgba(200, 240, 75, .14);
+  --display: "Space Grotesk", "Noto Sans KR", sans-serif;
+  --body: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* 표지 */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse 60% 70% at 78% 40%, rgba(200,240,75,.10), transparent 70%), var(--bg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.hero .ax { position: absolute; right: -2%; top: 50%; transform: translateY(-50%); font-family: var(--display); font-weight: 700;
+  font-size: clamp(180px, 34vw, 420px); line-height: .8; letter-spacing: -.04em; color: transparent;
+  -webkit-text-stroke: 1.5px rgba(200,240,75,.35); text-shadow: 0 0 60px rgba(200,240,75,.12); pointer-events: none; user-select: none; }
+.hero .wrap { position: relative; padding-block: 40px 36px; display: flex; flex-direction: column; gap: 18px; }
+.logo { height: 20px; width: auto; align-self: flex-start; }
+.eyebrow { font-family: var(--display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+h1 { margin: 0; font-weight: 900; font-size: clamp(34px, 6vw, 60px); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--lime); text-shadow: 0 0 28px rgba(200,240,75,.35); }
+.lead { margin: 0; color: var(--muted); max-width: 56ch; font-size: 16px; }
+.rule { width: 36px; height: 3px; background: var(--lime); }
+
+/* 제품 카드 */
+.main { padding-block: 32px 24px; display: flex; flex-direction: column; gap: 22px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0; border-radius: 12px; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; transition: border-color .15s, transform .15s; }
+.card:hover { border-color: #4a5034; }
+.card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: .7; transition: opacity .15s; }
+.card .meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px; }
+.card b { font-size: 17px; font-weight: 700; }
+.card span { font-size: 12px; color: var(--muted); letter-spacing: .02em; overflow-wrap: anywhere; }
+.card { position: relative; }
+.badge { position: absolute; top: 10px; left: 10px; font-style: normal; font-size: 12px; font-weight: 700; color: #0b0c09; background: var(--lime); padding: 3px 10px; border-radius: 999px; box-shadow: 0 0 18px rgba(200,240,75,.45); }
+.trial { margin: 6px 0 0; padding: 8px 12px; border-left: 0; border-radius: 8px; background: var(--lime-dim); color: var(--fg); font-size: 14px; }
+.card p { margin: 6px 0 4px; font-size: 14px; line-height: 1.55; color: var(--fg); opacity: .86; }
+.card small { font-family: var(--display); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card[aria-selected="true"] { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 32px -8px rgba(200,240,75,.45); }
+.card[aria-selected="true"] img { opacity: 1; }
+.card[aria-selected="true"] span { color: var(--lime); }
+
+/* 제품 설명 + 버튼 */
+.intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.intro .txt { padding: 26px 28px; display: flex; flex-direction: column; gap: 8px; min-width: 0; justify-content: center; }
+.ptag { font-family: var(--display); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+.intro h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 900; letter-spacing: -.01em; line-height: 1.2; }
+.intro .txt p { margin: 0; color: #c9cdbd; font-size: 16px; line-height: 1.7; max-width: 52ch; }
+.side { padding: 24px 26px; display: flex; flex-direction: column; gap: 8px; min-width: 0; border-left: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(200,240,75,.10), rgba(200,240,75,.02) 60%, transparent); }
+.side.plain { background: transparent; }
+.side-k { align-self: flex-start; font-size: 12px; font-weight: 700; color: #0b0c09; background: var(--lime); padding: 2px 10px; border-radius: 999px; }
+.side.plain .side-k { color: var(--muted); background: transparent; border: 1px solid var(--line); }
+.side-t { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.side-b { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.side .acts { margin-top: 8px; }
+.side .cta { flex: 1 1 auto; justify-content: center; }
+@media (max-width: 760px) {
+  .intro { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+  .intro .txt, .side { padding: 20px; }
+}
+.cta { display: inline-flex; align-items: center; gap: 8px; background: var(--lime); color: #0b0c09; font-weight: 700; text-decoration: none; padding: 11px 20px; border-radius: 999px; white-space: nowrap; }
+.cta:hover { filter: brightness(1.06); }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.ghost { text-decoration: none; display: inline-flex; align-items: center; font: inherit; font-weight: 700; color: var(--fg); background: transparent; border: 1px solid #4a5034; padding: 10px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.ghost:hover:not([disabled]) { border-color: var(--lime); color: var(--lime); }
+.ghost[disabled] { opacity: .5; cursor: progress; }
+.ghost:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.note { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+/* 뷰어 */
+.viewer { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--line); touch-action: pan-y; }
+.viewer img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.viewer:fullscreen { border: 0; border-radius: 0; }
+.progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--lime); transition: width .2s ease; }
+.nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14);
+  background: rgba(11,12,9,.72); color: var(--fg); font-size: 22px; cursor: pointer; display: grid; place-items: center; }
+.nav:hover:not([disabled]) { border-color: var(--lime); color: var(--lime); }
+.nav[disabled] { opacity: .25; cursor: default; }
+.prev { left: 12px; } .next { right: 12px; }
+.pager { position: absolute; right: 14px; bottom: 12px; font-family: var(--display); font-size: 13px; color: var(--fg); background: rgba(11,12,9,.72); padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.full { position: absolute; right: 14px; top: 12px; font: inherit; font-size: 12px; color: var(--fg); background: rgba(11,12,9,.72); border: 1px solid rgba(255,255,255,.14); padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.full:hover { border-color: var(--lime); color: var(--lime); }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-color: var(--line) transparent; }
+.thumb { flex: 0 0 auto; width: 112px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--panel); cursor: pointer; opacity: .45; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb[aria-current="true"] { border-color: var(--lime); opacity: 1; }
+.hint { margin: 0; color: var(--muted); font-size: 13px; }
+
+.card:focus-visible, .nav:focus-visible, .thumb:focus-visible, .cta:focus-visible, .full:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+/* 행사 띠 */
+.band { border-top: 1px solid var(--line); }
+.band .wrap { padding-block: 18px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; color: var(--muted); font-size: 13px; }
+.band b { color: var(--fg); font-weight: 500; }
+
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { flex-direction: row; align-items: center; }
+  .card img { width: 128px; flex: 0 0 auto; }
+  .nav { width: 36px; height: 36px; font-size: 17px; }
+  .full { display: none; }
+  .thumb { width: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .card img, .progress { transition: none; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="ax" aria-hidden="true">AX</div>
+  <div class="wrap">
+    <img class="logo" src="logo-white.png" alt="CUBIG">
+    <span class="eyebrow">제2회 공공AX네트워크 &amp; Agent Korea 토크콘서트</span>
+    <h1>큐빅 <em>제품 소개서</em></h1>
+    <div class="rule"></div>
+    <p class="lead">토크콘서트에 함께해 주셔서 감사합니다. CUBIG은 기업이 가진 데이터를 실제 AI 업무에 쓸 수 있도록 준비하고 검증하는 회사입니다. 행사에서 소개드린 세 제품의 소개서를 아래에서 제품별로 보실 수 있습니다.</p>
+  </div>
+</section>
+
+<main class="wrap main">
+  <div class="cards" role="tablist" aria-label="제품 선택" id="cards"></div>
+
+  <div class="intro">
+    <div class="txt">
+      <span class="ptag" id="ptag"></span>
+      <h2 id="pname"></h2>
+      <p id="desc"></p>
+    </div>
+    <div class="side">
+      <span class="side-k" id="sidek"></span>
+      <strong class="side-t" id="sidet"></strong>
+      <p class="side-b" id="sideb"></p>
+      <div class="acts">
+        <a class="cta" id="cta" href="#" target="_blank" rel="noopener"></a>
+        <a class="ghost" id="dl" href="#" download>PDF 받기</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <img id="slide" alt="">
+    <button class="full" id="full" type="button">전체 화면</button>
+    <button class="nav prev" id="prev" type="button" aria-label="이전 쪽">&#8249;</button>
+    <button class="nav next" id="next" type="button" aria-label="다음 쪽">&#8250;</button>
+    <span class="pager" id="pager" aria-live="polite"></span>
+    <span class="progress" id="progress"></span>
+  </div>
+  <div class="thumbs" id="thumbs" aria-label="쪽 목록"></div>
+  <p class="hint">좌우 화살표 키, 화면 밀기, 아래 썸네일로 넘겨 보실 수 있습니다.</p>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span><b>CUBIG</b> 후원, 제2회 공공AX네트워크 &amp; Agent Korea 토크콘서트</span>
+  </div>
+</footer>
+
+<script>
+const PRODUCTS = [
+  { id: "syntitan", name: "Syntitan", tag: "AI-ready data platform", pages: 9,
+    short: "AI 업무에 쓸 데이터를 준비하고, 그 데이터로 낸 AI 결과가 업무 기준에 맞는지 확인합니다.",
+    desc: "특정 AI 업무에 필요한 데이터를 보완하고, 그 결과를 현업에 써도 될지 같은 기준으로 판단하도록 돕는 플랫폼입니다.",
+    cta: "무료로 시작하기",
+    badge: "무료 체험",
+    side: { k: "무료 체험", t: "가입 후 바로 진단해 보실 수 있습니다", b: "가지고 계신 데이터를 올려 보셔도 되고, 공개 데이터나 샘플 데이터로 먼저 해 보셔도 됩니다." },
+    url: "https://syntitan.ai/join?utm_source=agent-korea&utm_medium=offline&utm_campaign=public-ax-talk-concert&utm_content=mail-syntitan" },
+  { id: "dts", name: "DTS", tag: "Data Enablement for AI", pages: 14,
+    short: "AI 학습에 모자란 사례를 채우고 한쪽으로 쏠린 분포를 고르게 맞춰, 데이터를 AI 업무에 맞게 준비합니다.",
+    desc: "부족한 사례를 채우고 편중된 분포를 조정해, 데이터를 특정 AI 업무에 맞게 준비합니다.",
+    cta: "DTS 자세히 보기",
+    url: "https://cubig.ai/ko/dts/?utm_source=agent-korea&utm_medium=offline&utm_campaign=public-ax-talk-concert&utm_content=mail-dts" },
+  { id: "capsule", name: "LLM Capsule", tag: "Context-Preserving Data Layer for AI", pages: 15,
+    short: "민감한 값을 맥락이 유지되는 대체값으로 바꿔 AI에 전달하고, 답변은 원래 값으로 복원해 업무에 씁니다.",
+    desc: "민감하거나 통제 대상인 값을 맥락을 유지하는 대체값으로 바꿔 AI에 전달하고, 응답을 업무에 쓸 수 있는 결과로 복원합니다.",
+    cta: "LLM Capsule 자세히 보기",
+    url: "https://llmcapsule.ai/ko/?utm_source=agent-korea&utm_medium=offline&utm_campaign=public-ax-talk-concert&utm_content=mail-capsule" }
+];
+const $ = id => document.getElementById(id);
+const src = (p, n) => `${p.id}/${String(n).padStart(2, "0")}.webp`;
+const thumb = (p, n) => `${p.id}/thumb/${String(n).padStart(2, "0")}.webp`;
+let cur = PRODUCTS[0], page = 1;
+
+PRODUCTS.forEach(p => {
+  const b = document.createElement("button");
+  b.className = "card"; b.type = "button"; b.setAttribute("role", "tab"); b.id = "card-" + p.id;
+  const im = document.createElement("img"); im.src = thumb(p, 1); im.alt = "";
+  const m = document.createElement("div"); m.className = "meta";
+  m.innerHTML = `<b>${p.name}</b><span>${p.tag}</span><p>${p.short}</p><small>소개서 ${p.pages}쪽 보기</small>`;
+  b.append(im, m);
+  if (p.badge) { const bg = document.createElement("em"); bg.className = "badge"; bg.textContent = p.badge; b.appendChild(bg); }
+  b.addEventListener("click", () => {
+    if (location.hash === "#" + p.id) showProduct(p); else location.hash = p.id;
+    $("viewer").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  $("cards").appendChild(b);
+});
+
+function showProduct(p) {
+  cur = p; page = 1;
+  PRODUCTS.forEach(x => $("card-" + x.id).setAttribute("aria-selected", String(x === p)));
+  $("pname").textContent = p.name;
+  $("desc").textContent = p.desc;
+  $("ptag").textContent = p.tag;
+  const s = p.side || { k: "더 알아보기", t: `${p.name} 제품 페이지`, b: "활용 방식과 도입 문의는 제품 페이지에서 보실 수 있습니다." };
+  $("sidek").textContent = s.k; $("sidet").textContent = s.t; $("sideb").textContent = s.b;
+  document.querySelector(".side").classList.toggle("plain", !p.side);
+  $("cta").textContent = p.cta + " ↗";
+  $("cta").href = p.url;
+  $("dl").href = `pdf/${p.id}.pdf`; $("dl").setAttribute("download", FILES[p.id]);
+  const t = $("thumbs"); t.textContent = "";
+  for (let n = 1; n <= p.pages; n++) {
+    const b = document.createElement("button");
+    b.className = "thumb"; b.type = "button"; b.setAttribute("aria-label", `${n}쪽`);
+    const im = document.createElement("img"); im.src = thumb(p, n); im.alt = ""; im.loading = "lazy";
+    b.appendChild(im); b.addEventListener("click", () => go(n)); t.appendChild(b);
+  }
+  go(1);
+}
+function go(n) {
+  page = Math.min(Math.max(n, 1), cur.pages);
+  $("slide").src = src(cur, page);
+  $("slide").alt = `${cur.name} 소개서 ${page}쪽`;
+  $("pager").textContent = `${page} / ${cur.pages}`;
+  $("progress").style.width = (page / cur.pages * 100) + "%";
+  $("prev").disabled = page === 1; $("next").disabled = page === cur.pages;
+  [...$("thumbs").children].forEach((b, i) => {
+    const on = i + 1 === page; b.setAttribute("aria-current", String(on));
+    if (on) { const t = $("thumbs"); t.scrollLeft = b.offsetLeft - t.clientWidth / 2 + b.clientWidth / 2; }
+  });
+  if (page < cur.pages) { const pre = new Image(); pre.src = src(cur, page + 1); }
+}
+function route() {
+  const id = location.hash.replace("#", "");
+  showProduct(PRODUCTS.find(p => p.id === id) || PRODUCTS[0]);
+}
+$("prev").addEventListener("click", () => go(page - 1));
+$("next").addEventListener("click", () => go(page + 1));
+$("full").addEventListener("click", () => {
+  const v = $("viewer");
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+  } catch (e) {}
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") go(page - 1);
+  if (e.key === "ArrowRight") go(page + 1);
+});
+let sx = null;
+$("viewer").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+$("viewer").addEventListener("touchend", e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 40) go(page + (dx < 0 ? 1 : -1));
+});
+const FILES = { syntitan: "CUBIG_Syntitan_소개서.pdf", dts: "CUBIG_DTS_소개서.pdf", capsule: "CUBIG_LLM_Capsule_소개서.pdf" };
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
