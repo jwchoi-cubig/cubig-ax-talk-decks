@@ -43,13 +43,20 @@ h1 em { font-style: normal; color: var(--lime); text-shadow: 0 0 28px rgba(169,1
 .lead { margin: 0; color: var(--muted); max-width: 56ch; font-size: 16px; }
 .rule { width: 36px; height: 3px; background: var(--lime); }
 
-/* 인터뷰 띠 */
-.press { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--fg); text-decoration: none; }
-.press:hover { border-color: var(--lime); }
-.press:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.press-k { font-size: 12px; font-weight: 700; color: #0a0822; background: var(--lime); padding: 2px 10px; border-radius: 999px; }
-.press-t { flex: 1 1 320px; font-size: 17px; font-weight: 700; line-height: 1.45; }
-.press-go { color: var(--lime); font-weight: 700; white-space: nowrap; }
+/* 인터뷰 카드 : 웨비나에서 다 못 한 이야기를 이어 읽도록 */
+.press { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(169,155,240,.14), rgba(169,155,240,.03) 55%, transparent), var(--panel); }
+.press-img { display: block; background: #1c1842; }
+.press-img img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; transition: transform .25s; }
+.press-img:hover img { transform: scale(1.02); }
+.press-txt { padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; justify-content: center; min-width: 0; }
+.press-k { align-self: flex-start; font-size: 12px; font-weight: 700; color: #0a0822; background: var(--lime); padding: 3px 11px; border-radius: 999px; }
+.press-t { margin: 0; font-size: clamp(21px, 2.4vw, 27px); font-weight: 900; line-height: 1.35; letter-spacing: -.01em; }
+.press-l { margin: 0; padding-left: 18px; color: #c9c5dd; font-size: 15px; line-height: 1.7; }
+.press-l li::marker { color: var(--lime); }
+.press .acts { margin-top: 4px; }
+.press a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (max-width: 760px) { .press { grid-template-columns: 1fr; } .press-txt { padding: 20px; } }
 
 /* 제품 카드 */
 .main { padding-block: 32px 24px; display: flex; flex-direction: column; gap: 22px; }
@@ -149,11 +156,24 @@ h1 em { font-style: normal; color: var(--lime); text-shadow: 0 0 28px rgba(169,1
 </section>
 
 <main class="wrap main">
-  <a class="press" href="https://www.etnews.com/20261113000069" target="_blank" rel="noopener">
-    <span class="press-k">전자신문 인터뷰</span>
-    <strong class="press-t">배호 큐빅 공동대표 “준비된 데이터가 AI 에이전트 성패 가른다”</strong>
-    <span class="press-go">기사 보기 ↗</span>
-  </a>
+  <section class="press" aria-label="전자신문 인터뷰">
+    <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener">
+      <img src="interview-thumb.webp" alt="전자신문 인터뷰, 배호 큐빅 공동대표 “준비된 데이터가 에이전트 성패 가른다”" width="1200" height="675">
+    </a>
+    <div class="press-txt">
+      <span class="press-k">웨비나 다음 이야기</span>
+      <h2 class="press-t">웨비나에서 다 못 한 이야기,<br>배호 공동대표 인터뷰에서 이어집니다</h2>
+      <ul class="press-l">
+        <li>AI 에이전트를 업무에 쓸 때 데이터에 담아야 할 규칙과 예외</li>
+        <li>PoC와 실제 운영 사이 간극을 데이터로 좁히는 방법</li>
+        <li>Syntitan으로 이를 업무 전에 시험해 보는 방식</li>
+      </ul>
+      <div class="acts">
+        <a class="cta" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/" target="_blank" rel="noopener">인터뷰 요약 읽기 ↗</a>
+        <a class="ghost" href="https://www.etnews.com/20261113000069" target="_blank" rel="noopener">전자신문 원문</a>
+      </div>
+    </div>
+  </section>
   <div class="cards" role="tablist" aria-label="제품 선택" id="cards"></div>
 
   <div class="intro">
