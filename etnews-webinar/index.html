@@ -4,13 +4,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>큐빅 웨비나 자료</title>
+<meta name="version" content="v1.5">
+<title>우리 업무 한 건 점검하기 | CUBIG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 전자신문 Agent-Ready Data 웨비나 2027 판. 색·글꼴·버튼은 cubig.ai/ko 첫 화면 값(2026-11-30 실측)에 맞춤 :
-   흰 바탕, 글자 #16161A / 둘째 줄 #84848F / 본문 #6B6B76, 알약 머리표 1px #E2E3E8, 버튼 모서리 6px 검정 #1C1C1C, Manrope + Pretendard, 보라 #8A77E0 번짐 */
+/* v1.5 (2026-12-08) 정민찬 대표님 12/4 피드백 반영 : 첫 화면 = 우리 업무 한 건 점검하기 + 버튼 둘, 인터뷰는 아래로, 다음 행동은 Syntitan 하나로.
+   색·글꼴·버튼은 cubig.ai/ko 첫 화면 값(2026-11-30 실측) : 흰 바탕, 글자 #16161A / 둘째 줄 #84848F / 본문 #6B6B76, 버튼 모서리 6px 검정 #1C1C1C, Manrope + Pretendard, 보라 #8A77E0 */
 :root {
   --bg: #ffffff;
   --soft: #f7f7f9;
@@ -18,94 +19,105 @@
   --line: #e2e3e8;
   --fg: #16161a;
   --sub: #84848f;
-  --muted: #6b6b76;
+  --muted: #5f5f6a;
   --purple: #8a77e0;
   --purple-ink: #5a48b8;
   --purple-soft: #f3f0fc;
   --ink: #1c1c1c;
   --display: "Manrope", "Pretendard Variable", "Pretendard", sans-serif;
-  --body: "Manrope", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "Pretendard Variable", "Pretendard", "Manrope", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { scroll-behavior: smooth; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wide { max-width: 1120px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 
-/* 표지 : cubig.ai 첫 화면처럼 가운데 정렬, 위쪽 보라 번짐 */
+/* 첫 화면 */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse 50% 60% at 50% -10%, rgba(138,119,224,.18), transparent 70%), var(--bg); }
-.hero .wrap { position: relative; padding-block: 28px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
-.logo { height: 18px; width: auto; align-self: flex-start; margin-bottom: 18px; }
-.eyebrow { font-size: 13px; color: #525459; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 14px; }
-h1 { margin: 0; font-weight: 500; font-size: clamp(32px, 5vw, 52px); line-height: 1.22; letter-spacing: -.035em; text-wrap: balance; }
-h1 em { display: block; font-style: normal; color: var(--sub); }
-.lead { margin: 0; color: var(--muted); max-width: 52ch; font-size: 16px; }
-.rule { display: none; }
+  background: radial-gradient(ellipse 60% 55% at 50% -12%, rgba(138,119,224,.18), transparent 70%), var(--bg); }
+.hero .wrap { padding-block: 22px 44px; display: flex; flex-direction: column; gap: 18px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.logo { height: 18px; width: auto; display: block; }
+.eyebrow { font-size: 13px; color: #525459; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px; }
+h1 { margin: 0; font-weight: 600; font-size: clamp(26px, 4.4vw, 42px); line-height: 1.3; letter-spacing: -.03em; text-wrap: balance; }
+h1 mark { background: none; color: var(--purple-ink); }
+.lead { margin: 0; color: var(--muted); font-size: 17px; max-width: 56ch; }
+
+/* 점검 카드 */
+.check { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden;
+  box-shadow: 0 1px 2px rgba(22,22,26,.04), 0 14px 36px -22px rgba(90,72,184,.35); }
+.check-head { appearance: none; width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; background: #fff; border: 0;
+  padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
+.check-head:hover { background: #fcfbff; }
+.check-k { grid-column: 1; font-size: 13px; font-weight: 600; color: var(--purple-ink); }
+.check-t { grid-column: 1; font-size: clamp(21px, 3vw, 25px); font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
+.check-s { grid-column: 1; font-size: 15px; color: var(--muted); }
+.chev { grid-column: 2; grid-row: 1 / span 3; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #fff; background: var(--ink);
+  border-radius: 6px; padding: 9px 14px; white-space: nowrap; }
+.chev i { font-style: normal; display: inline-block; transition: transform .2s; }
+.check-head[aria-expanded="true"] .chev i { transform: rotate(180deg); }
+.check-body { border-top: 1px solid var(--line); padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+.example { margin: 0; padding: 16px 18px; background: var(--soft); border-radius: 10px; color: #33333b; font-size: 16px; line-height: 1.75; }
+.qs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.qs li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.qs li:first-child { border-top: 0; padding-top: 2px; }
+.qs .n { font-family: var(--body); font-size: 20px; line-height: 1.4; color: var(--purple-ink); font-weight: 600; }
+.qs p { margin: 0; font-size: 16px; line-height: 1.75; color: #33333b; }
+.qs b { color: var(--fg); font-weight: 700; }
+.blank { display: inline-block; min-width: 3.2em; border-bottom: 1.5px solid #9b9ba6; text-align: center; color: transparent; line-height: 1.2; }
+.last { margin: 0; padding: 16px 18px; border-left: 3px solid var(--purple); background: var(--purple-soft); border-radius: 0 10px 10px 0; font-size: 16px; line-height: 1.75; color: #2b2740; }
+.last b { font-weight: 700; }
+.copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.copied { font-size: 14px; color: var(--purple-ink); }
+
+/* 버튼 */
+.acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta, .ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; text-decoration: none; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.cta { background: var(--ink); color: #fcfbf8; border: 1px solid var(--ink); padding: 11px 20px; }
+.cta:hover { background: #000; }
+.ghost { color: var(--ink); background: #fff; border: 1px solid #c9cad1; padding: 11px 20px; }
+.ghost:hover { border-color: var(--ink); }
+.next-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.next-acts a { padding: 15px 18px; font-size: 17px; white-space: normal; text-align: center; line-height: 1.35; }
+.next-acts small { display: block; font-size: 13px; font-weight: 500; opacity: .75; }
+.next-acts .cta small { opacity: .8; }
+.next-acts a > span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+/* 본문 칸 */
+.main { padding-block: 40px 36px; display: flex; flex-direction: column; gap: 40px; }
+.sec-k { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--purple-ink); background: var(--purple-soft); padding: 3px 11px; border-radius: 999px; }
+.sec-t { margin: 0; font-size: clamp(22px, 3vw, 28px); font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
+.sec-p { margin: 0; color: var(--muted); font-size: 16px; max-width: 60ch; }
+.note { margin: 0; font-size: 14px; color: var(--sub); }
+
+/* 검토 요청 */
+.request { scroll-margin-top: 16px; border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px; background: #fff; }
+.request:target { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+.ask { margin: 4px 0 2px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ask li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 16px; color: #33333b; }
+.ask li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); margin: 10px 0 0 6px; }
+.request .acts { margin-top: 6px; }
+#hsform:empty { display: none; }
 
 /* 인터뷰 카드 */
-.press { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel);
-  box-shadow: 0 1px 2px rgba(22,22,26,.04), 0 12px 32px -18px rgba(90,72,184,.25); }
+.press { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
 .press-img { display: block; background: #2a2340; }
-.press-img img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; transition: transform .25s; }
-.press-img:hover img { transform: scale(1.02); }
-.press-txt { padding: 28px 30px; display: flex; flex-direction: column; gap: 12px; justify-content: center; min-width: 0; }
-.press-k { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--purple-ink); background: var(--purple-soft); padding: 3px 11px; border-radius: 999px; }
-.press-t { margin: 0; font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.38; letter-spacing: -.02em; }
-.press-l { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.press-img img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+.press-txt { padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; justify-content: center; min-width: 0; }
+.press-t { margin: 0; font-size: clamp(19px, 2.2vw, 22px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; }
+.press-l { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .press-l li::marker { color: var(--purple); }
-.press .acts { margin-top: 4px; }
-.press a:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-@media (max-width: 760px) { .press { grid-template-columns: 1fr; } .press-txt { padding: 20px; } }
 
-/* 제품 카드 */
-.main { padding-block: 36px 28px; display: flex; flex-direction: column; gap: 22px; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.card { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0; border-radius: 12px; overflow: hidden; position: relative;
-  background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; transition: border-color .15s, box-shadow .15s; }
-.card:hover { border-color: #c9c3ee; }
-.card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: .85; transition: opacity .15s; }
-.card .meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px; }
-.card b { font-size: 17px; font-weight: 600; }
-.card span { font-size: 12px; color: var(--sub); letter-spacing: .01em; overflow-wrap: anywhere; }
-.badge { position: absolute; top: 10px; left: 10px; font-style: normal; font-size: 12px; font-weight: 600; color: #fff; background: var(--ink); padding: 3px 10px; border-radius: 999px; }
-.card p { margin: 6px 0 4px; font-size: 14px; line-height: 1.55; color: var(--muted); }
-.card small { font-family: var(--display); font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
-.card[aria-selected="true"] { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple), 0 12px 28px -18px rgba(90,72,184,.45); }
-.card[aria-selected="true"] img { opacity: 1; }
-.card[aria-selected="true"] span { color: var(--purple-ink); }
-
-/* 제품 설명 + 버튼 */
-.intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.intro .txt { padding: 26px 28px; display: flex; flex-direction: column; gap: 8px; min-width: 0; justify-content: center; }
-.ptag { font-size: 12px; letter-spacing: .02em; color: var(--purple-ink); }
-.intro h2 { margin: 0; font-size: clamp(24px, 3vw, 30px); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
-.intro .txt p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 52ch; }
-.side { padding: 24px 26px; display: flex; flex-direction: column; gap: 8px; min-width: 0; border-left: 1px solid var(--line); background: var(--purple-soft); }
-.side.plain { background: var(--soft); }
-.side-k { align-self: flex-start; font-size: 12px; font-weight: 600; color: #fff; background: var(--ink); padding: 2px 10px; border-radius: 999px; }
-.side.plain .side-k { color: #525459; background: #fff; border: 1px solid var(--line); }
-.side-t { font-size: 18px; font-weight: 600; line-height: 1.4; }
-.side-b { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-.side .acts { margin-top: 8px; }
-.side .cta { flex: 1 1 auto; justify-content: center; }
-@media (max-width: 760px) {
-  .intro { grid-template-columns: 1fr; }
-  .side { border-left: 0; border-top: 1px solid var(--line); }
-  .intro .txt, .side { padding: 20px; }
-}
-.cta { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fcfbf8; font-weight: 600; text-decoration: none; padding: 11px 20px; border-radius: 6px; white-space: nowrap; }
-.cta:hover { background: #000; }
-.acts { display: flex; flex-wrap: wrap; gap: 10px; }
-.ghost { text-decoration: none; display: inline-flex; align-items: center; font: inherit; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #c9cad1; padding: 10px 18px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
-.ghost:hover:not([disabled]) { border-color: var(--ink); }
-.ghost[disabled] { opacity: .5; cursor: progress; }
-.ghost:focus-visible, .cta:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-.note { margin: 2px 0 0; font-size: 13px; color: var(--sub); }
-
-/* 뷰어 */
+/* 소개서 */
+.deck { display: flex; flex-direction: column; gap: 12px; }
+.deck-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
+.deck-head > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .viewer { position: relative; border-radius: 14px; overflow: hidden; background: var(--soft); aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--line); touch-action: pan-y; }
 .viewer img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .viewer:fullscreen { border: 0; border-radius: 0; background: #000; }
@@ -117,51 +129,109 @@ h1 em { display: block; font-style: normal; color: var(--sub); }
 .prev { left: 12px; } .next { right: 12px; }
 .pager { position: absolute; right: 14px; bottom: 12px; font-family: var(--display); font-size: 13px; color: var(--ink); background: rgba(255,255,255,.92); padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
 .full { position: absolute; right: 14px; top: 12px; font: inherit; font-size: 12px; color: var(--ink); background: rgba(255,255,255,.92); border: 1px solid var(--line); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
-.full:hover { border-color: var(--ink); }
 .thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-color: var(--line) transparent; }
-.thumb { flex: 0 0 auto; width: 112px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--soft); cursor: pointer; opacity: .5; }
+.thumb { flex: 0 0 auto; width: 104px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--soft); cursor: pointer; opacity: .5; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb[aria-current="true"] { border-color: var(--purple); opacity: 1; }
-.hint { margin: 0; color: var(--sub); font-size: 13px; }
-.card:focus-visible, .nav:focus-visible, .thumb:focus-visible, .full:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 
 /* 행사 띠 */
 .band { border-top: 1px solid var(--line); background: var(--soft); }
 .band .wrap { padding-block: 18px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; color: var(--muted); font-size: 13px; }
 .band b { color: var(--fg); font-weight: 600; }
+.band a { color: var(--ink); text-decoration: none; font-weight: 600; }
 
-@media (max-width: 640px) {
-  .cards { grid-template-columns: 1fr; }
-  .card { flex-direction: row; align-items: center; }
-  .card img { width: 128px; flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .press { grid-template-columns: 1fr; }
+  .press-txt { padding: 20px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 15.5px; }
+  .hero .wrap { padding-block: 18px 32px; gap: 16px; }
+  .top { margin-bottom: 6px; }
+  .lead { font-size: 16px; }
+  .check-head { grid-template-columns: 1fr; padding: 18px; }
+  .chev { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+  .check-body { padding: 18px 16px 20px; }
+  .example, .last { padding: 14px 15px; }
+  .qs li { grid-template-columns: 26px minmax(0, 1fr); }
+  .next-acts { grid-template-columns: 1fr; }
+  .request { padding: 20px 18px 22px; }
+  .request .acts a { flex: 1 1 100%; }
+  .main { padding-block: 32px 28px; gap: 32px; }
   .nav { width: 36px; height: 36px; font-size: 17px; }
   .full { display: none; }
-  .thumb { width: 88px; }
-  .hero .wrap { padding-block: 22px 40px; }
+  .thumb { width: 84px; }
 }
-@media (prefers-reduced-motion: reduce) { .card, .card img, .progress, .press-img img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev i, .progress { transition: none; } }
 </style>
 </head>
 <body>
 
 <section class="hero">
   <div class="wrap">
-    <img class="logo" src="logo-black.png" alt="CUBIG">
-    <span class="eyebrow">Agent-Ready Data 웨비나 2027</span>
-    <h1>큐빅 웨비나 자료<em>Agent 성능을 설계하는 데이터 전략</em></h1>
-    <div class="rule"></div>
-    <p class="lead">웨비나를 시청해 주셔서 감사합니다. CUBIG은 기업이 가진 데이터를 실제 AI 업무에 쓸 수 있도록 준비하고 검증하는 회사입니다. 배호 공동대표 인터뷰와 세 제품의 소개서를 아래에서 보실 수 있습니다.</p>
+    <div class="top">
+      <img class="logo" src="logo-black.png" alt="CUBIG">
+      <span class="eyebrow">Agent-Ready Data 웨비나 2027 · 큐빅 세션</span>
+    </div>
+    <h1>우리 팀에서 AI에 맡겼다가<br>사람이 <mark>다시 처리한 일 한 건</mark>을 떠올려 보세요</h1>
+    <p class="lead">원본 파일은 지금 보내지 않으셔도 됩니다. 어떤 일을 맡겼고 어디에서 사람이 손을 댔는지만 알려 주세요.</p>
+
+    <article class="check" id="check">
+      <button class="check-head" id="check-toggle" type="button" aria-expanded="false" aria-controls="check-body">
+        <span class="check-k">질문 다섯 개 · 가입 없이 바로 읽기</span>
+        <strong class="check-t">우리 업무 한 건 점검하기</strong>
+        <span class="check-s">객실 취소 예시 하나와 다섯 문항으로, 팀에서 그대로 쓰실 수 있습니다</span>
+        <span class="chev"><span id="chev-label">펼쳐 보기</span><i aria-hidden="true">▾</i></span>
+      </button>
+      <div class="check-body" id="check-body" hidden>
+        <div id="check-text">
+          <p class="example">최근 AI에 맡겼다가 사람이 다시 처리한 일 한 건을 떠올려 보세요. 예를 들어 고객은 객실 두 개 중 하나만 취소해 달라고 했는데, 예약 시스템은 전체 취소만 가능했습니다. 이때 기대한 결과는 두 예약을 유지하고 요청을 담당자에게 넘기는 겁니다. AI가 ‘접수했습니다’라고 답했다면 예약 상태와 실제 이관 기록을 각각 봐야 일이 끝났는지 알 수 있습니다. 이제 같은 질문을 우리 팀 업무에 적용해 보세요.</p>
+          <ol class="qs" style="margin-top:18px">
+            <li><span class="n" aria-hidden="true">①</span><p><b>어떤 일을 맡겼고, 사람이 어디에서 다시 손봤나요?</b> 당시의 요청과 AI의 답이나 행동을 한 건만 적어주세요.</p></li>
+            <li><span class="n" aria-hidden="true">②</span><p><b>제대로 처리하려면 어떤 사실을 알아야 하고, 어떤 기록이 서로 연결돼 있어야 하나요?</b> 그 판단의 근거가 되는 문서나 시스템은 어디에 있나요?</p></li>
+            <li><span class="n" aria-hidden="true">③</span><p><b>어느 날짜·버전의 자료를 누가 어디에서 쓰나요?</b> 그 업무에 반드시 남겨야 할 정보와 전달을 허용한 범위는 어디까지인가요?</p></li>
+            <li><span class="n" aria-hidden="true">④</span><p><b>데이터를 고친 뒤, 결과가 나아졌는지 무엇으로 확인할 수 있나요?</b> 같은 요청의 전후 결과, 실제 처리 기록, 원래 맞던 사례에서 새로 생긴 오류도 함께 봐주세요.</p></li>
+            <li><span class="n" aria-hidden="true">⑤</span><p><b>다음 자료·규정·모델은 언제 바뀌나요?</b> 지난번 판단 중 그대로 쓸 것, 사람에게 새로 물을 예외, 다시 작업할 담당자를 적어주세요. 기존 작업 <span class="blank">___</span>시간, 변경 후 <span class="blank">___</span>시간.</p></li>
+          </ol>
+          <p class="last" style="margin-top:18px"><b>팀에서 마지막으로 정할 질문은 하나입니다.</b> 다음 회차에는 어디까지 자동으로 처리하고, 어떤 경우에만 사람에게 물으면 될까요? 우리 업무로 함께 검토하고 싶다면 원본 파일을 보내기 전에, 하려던 일과 막힌 지점 한 건부터 알려주세요.</p>
+        </div>
+        <div class="copyrow">
+          <button class="ghost" id="copy" type="button">문안 복사하기</button>
+          <span class="copied" id="copied" aria-live="polite"></span>
+        </div>
+      </div>
+    </article>
+
+    <nav class="next-acts" aria-label="다음 단계">
+      <a class="ghost" href="https://syntitan.ai/join?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-sample" target="_blank" rel="noopener"><span>Syntitan 샘플 직접 해보기 ↗<small>가입 후 샘플 데이터로 먼저 체험</small></span></a>
+      <a class="cta" href="#request"><span>우리 업무 한 건 검토 요청하기<small>하려던 일과 막힌 지점 한 건부터</small></span></a>
+    </nav>
   </div>
 </section>
 
 <main class="wrap main">
+  <section class="request" id="request" aria-labelledby="request-t">
+    <span class="sec-k">검토 요청</span>
+    <h2 class="sec-t" id="request-t">우리 업무 한 건 검토 요청하기</h2>
+    <p class="sec-p">원본 파일을 보내기 전에, 하려던 일과 막힌 지점 한 건부터 알려 주세요. Syntitan으로 어느 데이터를 준비하거나 보완할 수 있는지, 지금 쓰시는 방식과 무엇을 비교하면 효과를 확인할 수 있는지 같이 보겠습니다.</p>
+    <ul class="ask">
+      <li>AI에 맡겼다가 사람이 다시 처리한 일 한 건</li>
+      <li>다음 자료나 지침이 바뀌는 때</li>
+    </ul>
+    <div id="hsform"></div>
+    <div class="acts" id="request-fallback">
+      <a class="cta" href="https://cubig.ai/ko/contact/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-request" target="_blank" rel="noopener">검토 요청 남기기 ↗</a>
+    </div>
+    <p class="note" id="request-note">※ cubig.ai 문의 화면으로 이동합니다. 문의 내용에 “전자신문 웨비나”와 위 두 가지를 적어 주세요.</p>
+  </section>
+
   <section class="press" aria-label="전자신문 인터뷰">
     <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview" target="_blank" rel="noopener">
-      <img src="interview-thumb.webp" alt="전자신문 인터뷰, 배호 큐빅 공동대표 “준비된 데이터가 에이전트 성패 가른다”" width="1200" height="675">
+      <img src="interview-thumb.webp" alt="전자신문 인터뷰, 배호 큐빅 공동대표 “준비된 데이터가 에이전트 성패 가른다”" width="1200" height="675" loading="lazy">
     </a>
     <div class="press-txt">
-      <span class="press-k">웨비나 다음 이야기</span>
-      <h2 class="press-t">웨비나에서 다 못 한 이야기,<br>배호 공동대표 인터뷰에서 이어집니다</h2>
+      <span class="sec-k">배호 공동대표 인터뷰</span>
+      <h2 class="press-t">웨비나에서 다 못 한 이야기,<br>전자신문 인터뷰에서 이어집니다</h2>
       <ul class="press-l">
         <li>AI 에이전트를 업무에 쓸 때 데이터에 담아야 할 규칙과 예외</li>
         <li>PoC와 실제 운영 사이 간극을 데이터로 좁히는 방법</li>
@@ -173,121 +243,103 @@ h1 em { display: block; font-style: normal; color: var(--sub); }
       </div>
     </div>
   </section>
-  <div class="cards" role="tablist" aria-label="제품 선택" id="cards"></div>
 
-  <div class="intro">
-    <div class="txt">
-      <span class="ptag" id="ptag"></span>
-      <h2 id="pname"></h2>
-      <p id="desc"></p>
-    </div>
-    <div class="side">
-      <span class="side-k" id="sidek"></span>
-      <strong class="side-t" id="sidet"></strong>
-      <p class="side-b" id="sideb"></p>
-      <div class="acts">
-        <a class="cta" id="cta" href="#" target="_blank" rel="noopener"></a>
-        <a class="ghost" id="dl" href="#" download>PDF 받기</a>
+  <section class="deck" aria-label="Syntitan 소개서">
+    <div class="deck-head">
+      <div>
+        <span class="sec-k">Syntitan 소개서</span>
+        <h2 class="sec-t">AI-ready data platform, Syntitan</h2>
+        <p class="sec-p">특정 AI 업무에 필요한 데이터를 보완하고, 그 결과를 현업에 써도 될지 같은 기준으로 판단하도록 돕는 플랫폼입니다.</p>
       </div>
+      <a class="ghost" href="../pdf/syntitan.pdf" download="CUBIG_Syntitan_소개서.pdf">PDF 받기</a>
     </div>
-  </div>
-
-  <div class="viewer" id="viewer">
-    <img id="slide" alt="">
-    <button class="full" id="full" type="button">전체 화면</button>
-    <button class="nav prev" id="prev" type="button" aria-label="이전 쪽">&#8249;</button>
-    <button class="nav next" id="next" type="button" aria-label="다음 쪽">&#8250;</button>
-    <span class="pager" id="pager" aria-live="polite"></span>
-    <span class="progress" id="progress"></span>
-  </div>
-  <div class="thumbs" id="thumbs" aria-label="쪽 목록"></div>
-  <p class="hint">좌우 화살표 키, 화면 밀기, 아래 썸네일로 넘겨 보실 수 있습니다.</p>
+    <div class="viewer" id="viewer">
+      <img id="slide" alt="">
+      <button class="full" id="full" type="button">전체 화면</button>
+      <button class="nav prev" id="prev" type="button" aria-label="이전 쪽">&#8249;</button>
+      <button class="nav next" id="next" type="button" aria-label="다음 쪽">&#8250;</button>
+      <span class="pager" id="pager" aria-live="polite"></span>
+      <span class="progress" id="progress"></span>
+    </div>
+    <div class="thumbs" id="thumbs" aria-label="쪽 목록"></div>
+    <p class="note">좌우 화살표 키, 화면 밀기, 아래 썸네일로 넘겨 보실 수 있습니다.</p>
+  </section>
 </main>
 
 <footer class="band">
   <div class="wrap">
     <span><b>CUBIG</b> · Agent-Ready Data 웨비나 2027 · 전자신문인터넷·올쇼TV</span>
-    <a href="https://cubig.ai/ko/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-home" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none;font-weight:600">도입 문의 cubig.ai ↗</a>
+    <a href="https://cubig.ai/ko/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-home" target="_blank" rel="noopener">cubig.ai ↗</a>
   </div>
 </footer>
 
 <script>
-const PRODUCTS = [
-  { id: "syntitan", name: "Syntitan", tag: "AI-ready data platform", pages: 9,
-    short: "AI 업무에 쓸 데이터를 준비하고, 그 데이터로 낸 AI 결과가 업무 기준에 맞는지 확인합니다.",
-    desc: "특정 AI 업무에 필요한 데이터를 보완하고, 그 결과를 현업에 써도 될지 같은 기준으로 판단하도록 돕는 플랫폼입니다.",
-    cta: "무료로 시작하기",
-    badge: "무료 체험",
-    side: { k: "무료 체험", t: "가입 후 바로 진단해 보실 수 있습니다", b: "가지고 계신 데이터를 올려 보셔도 되고, 공개 데이터나 샘플 데이터로 먼저 해 보셔도 됩니다." },
-    url: "https://syntitan.ai/join?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-syntitan" },
-  { id: "dts", name: "DTS", tag: "Data Enablement for AI", pages: 14,
-    short: "AI 학습에 모자란 사례를 채우고 한쪽으로 쏠린 분포를 고르게 맞춰, 데이터를 AI 업무에 맞게 준비합니다.",
-    desc: "부족한 사례를 채우고 편중된 분포를 조정해, 데이터를 특정 AI 업무에 맞게 준비합니다.",
-    cta: "DTS 자세히 보기",
-    url: "https://cubig.ai/ko/dts/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-dts" },
-  { id: "capsule", name: "LLM Capsule", tag: "Context-Preserving Data Layer for AI", pages: 15,
-    short: "민감한 값을 맥락이 유지되는 대체값으로 바꿔 AI에 전달하고, 답변은 원래 값으로 복원해 업무에 씁니다.",
-    desc: "민감하거나 통제 대상인 값을 맥락을 유지하는 대체값으로 바꿔 AI에 전달하고, 응답을 업무에 쓸 수 있는 결과로 복원합니다.",
-    cta: "LLM Capsule 자세히 보기",
-    url: "https://llmcapsule.ai/ko/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-capsule" }
-];
+/* 검토 요청 폼 : HubSpot 폼을 만들면 FORM_ID에 넣는다. 비어 있으면 cubig.ai 문의 링크(위 fallback)가 보인다. */
+const FORM_ID = "";
 const $ = id => document.getElementById(id);
-const src = (p, n) => `../${p.id}/${String(n).padStart(2, "0")}.webp`;
-const thumb = (p, n) => `../${p.id}/thumb/${String(n).padStart(2, "0")}.webp`;
-let cur = PRODUCTS[0], page = 1;
 
-PRODUCTS.forEach(p => {
-  const b = document.createElement("button");
-  b.className = "card"; b.type = "button"; b.setAttribute("role", "tab"); b.id = "card-" + p.id;
-  const im = document.createElement("img"); im.src = thumb(p, 1); im.alt = "";
-  const m = document.createElement("div"); m.className = "meta";
-  m.innerHTML = `<b>${p.name}</b><span>${p.tag}</span><p>${p.short}</p><small>소개서 ${p.pages}쪽 보기</small>`;
-  b.append(im, m);
-  if (p.badge) { const bg = document.createElement("em"); bg.className = "badge"; bg.textContent = p.badge; b.appendChild(bg); }
-  b.addEventListener("click", () => {
-    if (location.hash === "#" + p.id) showProduct(p); else location.hash = p.id;
-    $("viewer").scrollIntoView({ behavior: "smooth", block: "nearest" });
+// 점검 문안 펼치기
+function setOpen(on) {
+  $("check-body").hidden = !on;
+  $("check-toggle").setAttribute("aria-expanded", String(on));
+  $("chev-label").textContent = on ? "접기" : "펼쳐 보기";
+}
+$("check-toggle").addEventListener("click", () => setOpen($("check-body").hidden));
+if (location.hash === "#check") setOpen(true);
+
+// 문안 복사
+$("copy").addEventListener("click", async () => {
+  const parts = [];
+  document.querySelectorAll("#check-text .example, #check-text .qs li, #check-text .last").forEach(el => {
+    parts.push(el.innerText.replace(/\s*\n\s*/g, " ").replace(/ +/g, " ").trim());
   });
-  $("cards").appendChild(b);
+  const text = "우리 업무 한 건 점검하기\n\n" + parts.join("\n\n") + "\n\n" + location.origin + location.pathname;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    try {
+      const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove();
+    } catch (e2) {}
+  }
+  $("copied").textContent = ok ? "복사했습니다. 팀 메신저나 문서에 붙여 넣으시면 됩니다" : "복사가 막혀 있습니다. 문안을 길게 눌러 선택해 주세요";
 });
 
-function showProduct(p) {
-  cur = p; page = 1;
-  PRODUCTS.forEach(x => $("card-" + x.id).setAttribute("aria-selected", String(x === p)));
-  $("pname").textContent = p.name;
-  $("desc").textContent = p.desc;
-  $("ptag").textContent = p.tag;
-  const s = p.side || { k: "더 알아보기", t: `${p.name} 제품 페이지`, b: "활용 방식과 도입 문의는 제품 페이지에서 보실 수 있습니다." };
-  $("sidek").textContent = s.k; $("sidet").textContent = s.t; $("sideb").textContent = s.b;
-  document.querySelector(".side").classList.toggle("plain", !p.side);
-  $("cta").textContent = p.cta + " ↗";
-  $("cta").href = p.url;
-  $("dl").href = `../pdf/${p.id}.pdf`; $("dl").setAttribute("download", FILES[p.id]);
-  const t = $("thumbs"); t.textContent = "";
-  for (let n = 1; n <= p.pages; n++) {
-    const b = document.createElement("button");
-    b.className = "thumb"; b.type = "button"; b.setAttribute("aria-label", `${n}쪽`);
-    const im = document.createElement("img"); im.src = thumb(p, n); im.alt = ""; im.loading = "lazy";
-    b.appendChild(im); b.addEventListener("click", () => go(n)); t.appendChild(b);
-  }
-  go(1);
+// HubSpot 폼(있을 때만)
+if (FORM_ID) {
+  const s = document.createElement("script");
+  s.src = "https://js-na2.hsforms.net/forms/embed/v2.js"; s.charset = "utf-8";
+  s.onload = () => {
+    try {
+      hbspt.forms.create({ portalId: "244718287", formId: FORM_ID, region: "na2", target: "#hsform", css: "" });
+      $("request-fallback").hidden = true; $("request-note").hidden = true;
+    } catch (e) {}
+  };
+  document.head.appendChild(s);
+}
+
+// Syntitan 소개서 뷰어
+const DECK = { id: "syntitan", name: "Syntitan", pages: 9 };
+const src = n => `../${DECK.id}/${String(n).padStart(2, "0")}.webp`;
+const thumb = n => `../${DECK.id}/thumb/${String(n).padStart(2, "0")}.webp`;
+let page = 1;
+for (let n = 1; n <= DECK.pages; n++) {
+  const b = document.createElement("button");
+  b.className = "thumb"; b.type = "button"; b.setAttribute("aria-label", `${n}쪽`);
+  const im = document.createElement("img"); im.src = thumb(n); im.alt = ""; im.loading = "lazy";
+  b.appendChild(im); b.addEventListener("click", () => go(n)); $("thumbs").appendChild(b);
 }
 function go(n) {
-  page = Math.min(Math.max(n, 1), cur.pages);
-  $("slide").src = src(cur, page);
-  $("slide").alt = `${cur.name} 소개서 ${page}쪽`;
-  $("pager").textContent = `${page} / ${cur.pages}`;
-  $("progress").style.width = (page / cur.pages * 100) + "%";
-  $("prev").disabled = page === 1; $("next").disabled = page === cur.pages;
+  page = Math.min(Math.max(n, 1), DECK.pages);
+  $("slide").src = src(page);
+  $("slide").alt = `${DECK.name} 소개서 ${page}쪽`;
+  $("pager").textContent = `${page} / ${DECK.pages}`;
+  $("progress").style.width = (page / DECK.pages * 100) + "%";
+  $("prev").disabled = page === 1; $("next").disabled = page === DECK.pages;
   [...$("thumbs").children].forEach((b, i) => {
     const on = i + 1 === page; b.setAttribute("aria-current", String(on));
     if (on) { const t = $("thumbs"); t.scrollLeft = b.offsetLeft - t.clientWidth / 2 + b.clientWidth / 2; }
   });
-  if (page < cur.pages) { const pre = new Image(); pre.src = src(cur, page + 1); }
-}
-function route() {
-  const id = location.hash.replace("#", "");
-  showProduct(PRODUCTS.find(p => p.id === id) || PRODUCTS[0]);
+  if (page < DECK.pages) { const pre = new Image(); pre.src = src(page + 1); }
 }
 $("prev").addEventListener("click", () => go(page - 1));
 $("next").addEventListener("click", () => go(page + 1));
@@ -299,6 +351,7 @@ $("full").addEventListener("click", () => {
   } catch (e) {}
 });
 document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input, textarea, select")) return;
   if (e.key === "ArrowLeft") go(page - 1);
   if (e.key === "ArrowRight") go(page + 1);
 });
@@ -308,9 +361,7 @@ $("viewer").addEventListener("touchend", e => {
   if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
   if (Math.abs(dx) > 40) go(page + (dx < 0 ? 1 : -1));
 });
-const FILES = { syntitan: "CUBIG_Syntitan_소개서.pdf", dts: "CUBIG_DTS_소개서.pdf", capsule: "CUBIG_LLM_Capsule_소개서.pdf" };
-window.addEventListener("hashchange", route);
-route();
+go(1);
 </script>
 </body>
 </html>
