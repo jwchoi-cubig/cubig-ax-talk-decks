@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="v1.6">
+<meta name="version" content="v1.7">
 <title>우리 업무 한 건 검토하기 | CUBIG 전자신문 웨비나</title>
 <meta property="og:title" content="전자신문 Agent-Ready Data 웨비나 2027 · 큐빅 세션">
 <meta property="og:description" content="지금 AI에 맡기고 싶거나 고객사에 구축 중인 업무 한 건이 있으신가요?">
@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* v1.6 (2026-12-11) 메시지 하나로 정리 : 첫 화면 = 19장(v0.40)과 같은 질문 + 약속 한 줄 + 주 버튼 하나, 방송 7장 장면, 검토 요청, 다섯 문항은 혼자 먼저 해 보기, 소개서·인터뷰는 더 보기.
+/* v1.7 (2026-12-11) Neon 1차 검수 반영 : 내부 용어(준비본·입력 항목·학습 사례)를 쉬운 말로, 숫자에 증감 표시, 검토 요청과 점검의 주체 대비, 복사 → 이동 순서.
+   v1.6 (2026-12-11) 메시지 하나로 정리 : 첫 화면 = 19장(v0.40)과 같은 질문 + 약속 한 줄 + 주 버튼 하나, 방송 7장 장면, 검토 요청, 다섯 문항은 혼자 먼저 해 보기, 소개서·인터뷰는 더 보기.
    v1.5 (2026-12-08) 정민찬 대표님 12/4 피드백 반영 : 첫 화면 = 우리 업무 한 건 점검하기 + 버튼 둘, 인터뷰는 아래로, 다음 행동은 Syntitan 하나로.
    색·글꼴·버튼은 cubig.ai/ko 첫 화면 값(2026-11-30 실측) : 흰 바탕, 글자 #16161A / 둘째 줄 #84848F / 본문 #6B6B76, 버튼 모서리 6px 검정 #1C1C1C, Manrope + Pretendard, 보라 #8A77E0 */
 :root {
@@ -167,7 +168,9 @@ h1 mark { background: none; color: var(--purple-ink); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev i, .progress { transition: none; } }
 
-/* v1.6 */
+/* v1.6, v1.7 */
+.steps .num .nl { display: block; font-size: 14px; font-weight: 600; color: var(--fg); margin-bottom: 1px; }
+.steps .num + .num { margin-top: 6px; }
 .promise { margin: 0; font-size: 18px; line-height: 1.6; color: var(--fg); font-weight: 500; max-width: 54ch; }
 .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 4px; }
 .hero-cta .cta { padding: 15px 26px; font-size: 18px; white-space: normal; text-align: center; line-height: 1.35; }
@@ -205,14 +208,14 @@ h1 mark { background: none; color: var(--purple-ink); }
   <div class="wrap">
     <div class="top">
       <img class="logo" src="logo-black.png" alt="CUBIG">
-      <span class="eyebrow">전자신문 Agent-Ready Data 웨비나 2027 · 큐빅 세션을 보신 분께</span>
+      <span class="eyebrow">전자신문 웨비나 · 큐빅 세션 보신 분께</span>
     </div>
     <h1>지금 AI에 맡기고 싶거나<br>고객사에 구축 중인 <mark>업무 한 건</mark>이 있으신가요?</h1>
     <p class="promise">방송에서 보신 과정을 여러분 업무 한 건으로 같이 해 보겠습니다. 원본 파일은 지금 보내지 않으셔도 됩니다.</p>
     <div class="hero-cta">
-      <a class="cta" href="#request"><span>우리 업무 한 건 검토 요청하기<small>어떤 자료가 있고 어떤 결과가 필요한지만 알려 주세요</small></span></a>
+      <a class="cta" href="#request"><span>우리 업무 한 건 검토 요청하기<small>우리 자료로 이 업무를 AI에 맡길 수 있을지, 큐빅 담당자와 함께 확인합니다</small></span></a>
       <div class="sub-links">
-        <a href="#check" id="to-check">먼저 혼자 점검해 보기 ↓</a>
+        <a href="#check" id="to-check">질문 다섯 개로 먼저 정리해 보기 ↓</a>
         <a href="https://syntitan.ai/home?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-sample" data-chat="https://syntitan.ai/home?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-sample-chat" target="_blank" rel="noopener">Syntitan 샘플 직접 해보기 ↗</a>
       </div>
     </div>
@@ -224,47 +227,48 @@ h1 mark { background: none; color: var(--purple-ink); }
     <span class="sec-k">방송에서 보신 장면</span>
     <h2 class="sec-t" id="proof-t">공개 데이터로 본 Syntitan 실사용 과정</h2>
     <ol class="steps">
-      <li><span class="sn">1 · 준비 전 데이터</span><span class="st">실제 이탈 가입자 99명 중 42명만 찾음</span></li>
-      <li><span class="sn">2 · Syntitan에서 보완</span><span class="st">새 입력 항목을 만들고 이탈 가입자 학습 사례를 늘림</span></li>
+      <li><span class="sn">1 · 보완 전 데이터</span><span class="st">평가한 630명 중 실제 이탈 가입자는 99명, 그중 42명만 찾음</span></li>
+      <li><span class="sn">2 · Syntitan에서 보완</span><span class="st">예측에 쓸 항목을 새로 만들고, 부족한 이탈 가입자 사례를 늘림</span></li>
       <li class="key"><span class="sn">3 · 같은 630명으로 다시 평가</span>
-        <span class="num">42명 → 77명 <span>미리 찾아낸 이탈 가입자</span></span>
-        <span class="num warn">8명 → 37명 <span>이탈로 잘못 분류한 가입자</span></span></li>
-      <li><span class="sn">4 · 준비본 내려받기</span><span class="st">실행 파일로 고객 PC에서 직접 평가</span></li>
+        <span class="num"><span class="nl">미리 찾아낸 이탈 가입자</span>42명 → 77명 <span>(+35명)</span></span>
+        <span class="num warn"><span class="nl">이탈로 잘못 분류한 가입자</span>8명 → 37명 <span>(+29명)</span></span></li>
+      <li><span class="sn">4 · 보완한 데이터 내려받기</span><span class="st">함께 받은 실행 파일로 우리 회사 PC에서 직접 평가</span></li>
     </ol>
-    <p class="judge">더 찾은 35명과 잘못 분류한 29명 중 어느 쪽이 더 중요한지는 업무마다 다릅니다. 그래서 여러분 업무 한 건에서는 무엇을 비교할지부터 같이 정합니다.</p>
-    <p class="note">※ 공개 데이터(UCI 이란 통신사 고객 이탈) 실험, Syntitan Ready for Model, 로지스틱 회귀, 평가 가입자 630명 중 실제 이탈 99명. 이 평가 조건에 한한 결과</p>
+    <p class="judge">더 찾아낸 35명과 잘못 분류가 늘어난 29명 중 어느 쪽을 더 무겁게 볼지는 업무마다 다릅니다. 그래서 여러분 업무에서는 결과를 어떤 기준으로 판단할지부터 함께 정합니다.</p>
+    <p class="note">※ 공개 데이터(UCI 이란 통신사 고객 이탈, 평가 가입자 630명 중 실제 이탈 99명)에 Syntitan Ready for Model과 로지스틱 회귀를 쓴 실험. 이 평가 조건에 한한 결과</p>
   </section>
 
   <section class="request" id="request" aria-labelledby="request-t">
     <span class="sec-k">큐빅에 보내기</span>
     <h2 class="sec-t" id="request-t">우리 업무 한 건 검토 요청하기</h2>
-    <p class="sec-p">아래 두 가지만 적어 주세요. 담당자가 확인한 뒤 연락드리겠습니다.</p>
+    <p class="sec-p">큐빅 담당자에게 보내 함께 확인하는 칸입니다. 아래 두 가지만 적어 주세요. 담당자가 확인한 뒤 연락드리겠습니다.</p>
     <ul class="ask" id="ask">
-      <li>AI에 맡기고 싶거나 고객사에 구축 중인 업무 한 건. 이미 운영 중이라면 사람이 다시 손본 사례도 좋습니다</li>
-      <li>지금 가진 자료와, 어떤 결과가 나와야 현업에서 쓸 수 있는지</li>
+      <li>AI에 맡기고 싶거나 고객사에 구축 중인 업무 한 건. 이미 운영 중이라면 AI 결과를 사람이 다시 고친 사례도 좋습니다.</li>
+      <li>지금 어떤 자료가 있는지, 어떤 결과가 나와야 현업에서 쓸 수 있는지.</li>
     </ul>
     <div id="hsform"></div>
     <div class="acts" id="request-fallback">
-      <a class="cta" href="https://cubig.ai/ko/contact/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-request" data-chat="https://cubig.ai/ko/contact/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-request-chat" target="_blank" rel="noopener">검토 요청 남기기 ↗</a>
-      <button class="ghost" id="copy-ask" type="button">적을 내용 복사하기</button>
+      <button class="ghost" id="copy-ask" type="button">1. 적을 내용 복사하기</button>
+      <a class="cta" href="https://cubig.ai/ko/contact/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-request" data-chat="https://cubig.ai/ko/contact/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-request-chat" target="_blank" rel="noopener">2. 문의 화면에 붙여 넣기 ↗</a>
     </div>
     <span class="copied" id="copied-ask" aria-live="polite"></span>
-    <p class="note" id="request-note">※ cubig.ai 문의 화면으로 이동. 복사한 내용을 문의 내용 칸에 붙여 넣고 채워 주시면 발표 내용에 이어서 확인</p>
-    <p class="guide">한 건이 바로 떠오르지 않으신가요? <a class="tlink" href="#check" id="to-check2">질문 다섯 개로 먼저 점검해 보기 ↓</a></p>
+    <p class="note" id="request-note">※ cubig.ai 문의 화면으로 이동. 복사한 내용을 문의 내용 칸에 붙여 넣고 작성</p>
+    <p class="guide">어떤 업무를 적을지 바로 떠오르지 않으신가요? <a class="tlink" href="#check" id="to-check2">아래 질문 다섯 개로 먼저 정리해 보세요 ↓</a></p>
   </section>
 
   <article class="check" id="check">
     <button class="check-head" id="check-toggle" type="button" aria-expanded="false" aria-controls="check-body">
-      <span class="check-k">혼자 먼저 해 보기 · 가입 없이 바로 읽기</span>
+      <span class="check-k">혼자 먼저 해 보기 · 가입도 제출도 없이</span>
       <strong class="check-t">우리 업무 한 건 점검하기</strong>
-      <span class="check-s">한 건이 바로 떠오르지 않을 때, 큐빅에 보내지 않고 팀 안에서 먼저 답해 보는 질문 다섯 개입니다</span>
+      <span class="check-s">맡길 업무가 바로 떠오르지 않을 때, 큐빅에 보내기 전에 팀 안에서 먼저 정리해 보는 질문 다섯 개입니다</span>
       <span class="chev"><span id="chev-label">질문 보기</span><i aria-hidden="true">▾</i></span>
     </button>
     <div class="check-body" id="check-body" hidden>
         <div id="check-text">
+          <p class="guide" style="margin-bottom:14px">AI를 처음 도입하는 분은 아래 예시를 참고만 하시고, ① 대신 AI에 맡기려는 일 한 가지를 적은 뒤 ②와 ③만 답해 보셔도 충분합니다. 이미 운영 중이라면 다섯 문항 모두 답해 보세요.</p>
           <p class="example"><span class="eg-tag">이미 AI를 운영 중인 팀의 예시</span><br>최근 AI에 맡겼다가 사람이 다시 처리한 일 한 건을 떠올려 보세요. 예를 들어 고객은 객실 두 개 중 하나만 취소해 달라고 했는데, 예약 시스템은 전체 취소만 가능했습니다. 이때 기대한 결과는 두 예약을 유지하고 요청을 담당자에게 넘기는 겁니다. AI가 ‘접수했습니다’라고 답했다면 예약 상태와 실제 이관 기록을 각각 봐야 일이 끝났는지 알 수 있습니다. 이제 같은 질문을 우리 팀 업무에 적용해 보세요.</p>
-          <p class="guide" style="margin-top:16px">아직 시작 전이라면 ① 대신 AI에 맡기려는 일 한 가지를 적고, ②와 ③만 답해 보셔도 충분합니다. 이미 운영 중이라면 다섯 문항 모두 답해 보세요.</p>
-          <ol class="qs" style="margin-top:10px">
+                    <p class="note" style="margin-top:10px">※ 이관 기록 : AI가 처리하지 못한 요청을 담당자에게 넘긴 기록</p>
+          <ol class="qs" style="margin-top:14px">
             <li><span class="n" aria-hidden="true">①</span><p><b>어떤 일을 맡겼고, 사람이 어디에서 다시 손봤나요?</b> 당시의 요청과 AI의 답이나 행동을 한 건만 적어주세요.</p></li>
             <li><span class="n" aria-hidden="true">②</span><p><b>제대로 처리하려면 어떤 사실을 알아야 하고, 어떤 기록이 서로 연결돼 있어야 하나요?</b> 그 판단의 근거가 되는 문서나 시스템은 어디에 있나요?</p></li>
             <li><span class="n" aria-hidden="true">③</span><p><b>어느 날짜·버전의 자료를 누가 어디에서 쓰나요?</b> 그 업무에 반드시 남겨야 할 정보와 전달을 허용한 범위는 어디까지인가요?</p></li>
@@ -283,6 +287,25 @@ h1 mark { background: none; color: var(--purple-ink); }
 
   <p class="more-t">더 보기</p>
 
+  <section class="press" aria-label="전자신문 인터뷰">
+    <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview" data-chat="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview-chat" target="_blank" rel="noopener">
+      <img src="interview-thumb.webp" alt="전자신문 인터뷰, 배호 큐빅 공동대표 “준비된 데이터가 에이전트 성패 가른다”" width="1200" height="675" loading="lazy">
+    </a>
+    <div class="press-txt">
+      <span class="sec-k">배호 공동대표 인터뷰</span>
+      <h2 class="press-t">웨비나에서 다 못 한 이야기,<br>전자신문 인터뷰에서 이어집니다</h2>
+      <ul class="press-l">
+        <li>AI 에이전트를 업무에 쓸 때 데이터에 담아야 할 규칙과 예외</li>
+        <li>PoC와 실제 운영 사이의 차이를 데이터로 줄이는 방법</li>
+        <li>Syntitan으로 현업에 쓰기 전에 데이터와 결과를 미리 확인하는 방식</li>
+      </ul>
+      <div class="acts">
+        <a class="cta" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview" data-chat="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview-chat" target="_blank" rel="noopener">인터뷰 요약 읽기 ↗</a>
+        <a class="ghost" href="https://www.etnews.com/20261113000069" target="_blank" rel="noopener">전자신문 원문 ↗</a>
+      </div>
+    </div>
+  </section>
+
   <section class="deck" aria-label="Syntitan 소개서">
     <div class="deck-head">
       <div>
@@ -290,7 +313,7 @@ h1 mark { background: none; color: var(--purple-ink); }
         <h2 class="sec-t">AI-ready data platform, Syntitan</h2>
         <p class="sec-p">특정 AI 업무에 필요한 데이터를 보완하고, 그 결과를 현업에 써도 될지 같은 기준으로 판단하도록 돕는 플랫폼입니다.</p>
       </div>
-      <a class="ghost" href="../pdf/syntitan.pdf" download="CUBIG_Syntitan_소개서.pdf">PDF 받기</a>
+      <a class="ghost" href="../pdf/syntitan.pdf" download="CUBIG_Syntitan_소개서.pdf">소개서 PDF 받기</a>
     </div>
     <div class="viewer" id="viewer">
       <img id="slide" alt="">
@@ -301,26 +324,7 @@ h1 mark { background: none; color: var(--purple-ink); }
       <span class="progress" id="progress"></span>
     </div>
     <div class="thumbs" id="thumbs" aria-label="쪽 목록"></div>
-    <p class="note">좌우 화살표 키, 화면 밀기, 아래 썸네일로 넘겨 보실 수 있습니다.</p>
-  </section>
-
-  <section class="press" aria-label="전자신문 인터뷰">
-    <a class="press-img" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview" data-chat="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview-chat" target="_blank" rel="noopener">
-      <img src="interview-thumb.webp" alt="전자신문 인터뷰, 배호 큐빅 공동대표 “준비된 데이터가 에이전트 성패 가른다”" width="1200" height="675" loading="lazy">
-    </a>
-    <div class="press-txt">
-      <span class="sec-k">배호 공동대표 인터뷰</span>
-      <h2 class="press-t">웨비나에서 다 못 한 이야기,<br>전자신문 인터뷰에서 이어집니다</h2>
-      <ul class="press-l">
-        <li>AI 에이전트를 업무에 쓸 때 데이터에 담아야 할 규칙과 예외</li>
-        <li>PoC와 실제 운영 사이 간극을 데이터로 좁히는 방법</li>
-        <li>Syntitan으로 이를 업무 전에 시험해 보는 방식</li>
-      </ul>
-      <div class="acts">
-        <a class="cta" href="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview" data-chat="https://cubig.ai/ko/news/cubig-etnews-interview-agent-ready-data/?utm_source=etnews&utm_medium=referral&utm_campaign=etnews-agent-ready-data-webinar&utm_content=page-interview-chat" target="_blank" rel="noopener">인터뷰 요약 읽기 ↗</a>
-        <a class="ghost" href="https://www.etnews.com/20261113000069" target="_blank" rel="noopener">전자신문 원문</a>
-      </div>
-    </div>
+    <p class="note">※ 화면을 좌우로 밀거나 아래 작은 그림을 눌러 넘겨 보기(PC는 화살표 키)</p>
   </section>
 </main>
 
@@ -362,9 +366,9 @@ async function copyText(text) {
 
 // 검토 요청에 적을 내용 복사
 $("copy-ask").addEventListener("click", async () => {
-  const text = "[전자신문 웨비나] 우리 업무 한 건 검토 요청\n\n1. AI에 맡기고 싶거나 고객사에 구축 중인 업무 한 건(운영 중이라면 사람이 다시 손본 사례) :\n\n2. 지금 가진 자료와, 어떤 결과가 나와야 현업에서 쓸 수 있는지 :\n";
+  const text = "[전자신문 웨비나] 우리 업무 한 건 검토 요청\n\n1. AI에 맡기고 싶거나 고객사에 구축 중인 업무 한 건(운영 중이라면 AI 결과를 사람이 다시 고친 사례) :\n\n2. 지금 어떤 자료가 있는지, 어떤 결과가 나와야 현업에서 쓸 수 있는지 :\n";
   const ok = await copyText(text);
-  $("copied-ask").textContent = ok ? "복사했습니다. 문의 화면의 문의 내용 칸에 붙여 넣어 주세요" : "복사가 막혀 있습니다. 위 두 가지를 직접 적어 주세요";
+  $("copied-ask").textContent = ok ? "복사했습니다. 이제 2번을 눌러 문의 내용 칸에 붙여 넣어 주세요" : "복사가 막혀 있습니다. 위 두 가지를 직접 적어 주세요";
 });
 
 // 문안 복사
